@@ -22,7 +22,11 @@ export function DesignCollage({ result }: DesignCollageProps) {
         </div>
         <ul className={styles.composition} aria-label="פריטים מותאמים">
           {products.map((product, index) => (
-            <li key={product.id} className={styles.product} data-position={index < 5 ? index : 'extra'}>
+            <li
+              key={product.id}
+              className={styles.product}
+              data-position={index < 5 ? index : 'extra'}
+            >
               <ImagePlaceholder
                 key={product.image.src}
                 image={{ ...product.image, alt: product.name }}

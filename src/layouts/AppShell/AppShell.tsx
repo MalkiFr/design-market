@@ -1,11 +1,5 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   ChevronLeft,
   CircleHelp,
@@ -16,28 +10,28 @@ import {
   Plus,
   UserRound,
   X,
-} from "lucide-react";
-import { Button } from "../../shared/ui/Button/Button";
-import { IconButton } from "../../shared/ui/IconButton/IconButton";
-import { HowItWorksDialog } from "../../shared/ui/HowItWorksDialog";
-import { SHELL_COPY } from "../../shared/config/shell-copy";
-import type { AuthService } from "../../features/auth";
-import { AuthDialog } from "../../features/boards/components/AuthDialog";
-import { AnalysisAuthContext } from "../../features/auth/AnalysisAuthContext";
-import styles from "./AppShell.module.css";
+} from 'lucide-react'
+import { Button } from '../../shared/ui/Button/Button'
+import { IconButton } from '../../shared/ui/IconButton/IconButton'
+import { HowItWorksDialog } from '../../shared/ui/HowItWorksDialog'
+import { SHELL_COPY } from '../../shared/config/shell-copy'
+import type { AuthService } from '../../features/auth'
+import { AuthDialog } from '../../features/boards/components/AuthDialog'
+import { AnalysisAuthContext } from '../../features/auth/AnalysisAuthContext'
+import styles from './AppShell.module.css'
 
 interface AppShellProps {
-  readonly children: ReactNode;
-  readonly authService: AuthService;
-  readonly workspacePath?: string | undefined;
+  readonly children: ReactNode
+  readonly authService: AuthService
+  readonly workspacePath?: string | undefined
 }
 
 interface SidebarContentProps {
-  readonly onNavigate?: () => void;
-  readonly isDrawer?: boolean;
-  readonly authenticated: boolean;
-  readonly onAuth: () => void;
-  readonly workspacePath?: string | undefined;
+  readonly onNavigate?: () => void
+  readonly isDrawer?: boolean
+  readonly authenticated: boolean
+  readonly onAuth: () => void
+  readonly workspacePath?: string | undefined
 }
 
 function SidebarContent({
@@ -47,18 +41,18 @@ function SidebarContent({
   onAuth,
   workspacePath,
 }: SidebarContentProps) {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const location = useLocation()
+  const navigate = useNavigate()
   const isWorkspace = Boolean(
     workspacePath && location.pathname === workspacePath,
-  );
+  )
   const isHome =
-    location.pathname === "/" || location.pathname.startsWith("/design/");
+    location.pathname === '/' || location.pathname.startsWith('/design/')
 
   return (
     <div
       className={`${styles.drawerBody} ${
-        isDrawer ? styles.drawerBodyInDrawer : ""
+        isDrawer ? styles.drawerBodyInDrawer : ''
       }`}
     >
       <Link
@@ -75,8 +69,8 @@ function SidebarContent({
       <Button
         className={styles.primaryAction}
         onClick={() => {
-          navigate("/", { state: { newDesign: true } });
-          onNavigate?.();
+          navigate('/', { state: { newDesign: true } })
+          onNavigate?.()
         }}
       >
         <Plus
@@ -94,9 +88,9 @@ function SidebarContent({
         aria-label={SHELL_COPY.primaryNavigationLabel}
       >
         <Link
-          className={`${styles.navigationItem} ${isHome ? styles.navigationItemActive : ""}`}
+          className={`${styles.navigationItem} ${isHome ? styles.navigationItemActive : ''}`}
           to="/"
-          aria-current={isHome ? "page" : undefined}
+          aria-current={isHome ? 'page' : undefined}
           onClick={onNavigate}
         >
           <LayoutGrid aria-hidden="true" strokeWidth={1.5} />
@@ -122,9 +116,9 @@ function SidebarContent({
         </p>
         {workspacePath ? (
           <Link
-            className={`${styles.navigationItem} ${isWorkspace ? styles.navigationItemActive : ""}`}
+            className={`${styles.navigationItem} ${isWorkspace ? styles.navigationItemActive : ''}`}
             to={workspacePath}
-            aria-current={isWorkspace ? "page" : undefined}
+            aria-current={isWorkspace ? 'page' : undefined}
             onClick={onNavigate}
           >
             <MessageCircle aria-hidden="true" strokeWidth={1.5} />
@@ -143,12 +137,12 @@ function SidebarContent({
           className={styles.authAction}
           type="button"
           onClick={onAuth}
-          aria-haspopup={authenticated ? undefined : "dialog"}
+          aria-haspopup={authenticated ? undefined : 'dialog'}
         >
           <span className={styles.accountAvatar} aria-hidden="true">
             <UserRound size={20} strokeWidth={1.5} />
           </span>
-          <span>{authenticated ? "התנתקות" : SHELL_COPY.signIn}</span>
+          <span>{authenticated ? 'התנתקות' : SHELL_COPY.signIn}</span>
           <ChevronLeft
             className={styles.authChevron}
             size={16}
@@ -158,7 +152,7 @@ function SidebarContent({
         </button>
       </div>
     </div>
-  );
+  )
 }
 
 export function AppShell({
@@ -166,185 +160,185 @@ export function AppShell({
   authService,
   workspacePath,
 }: AppShellProps) {
-  const [authOpen, setAuthOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false)
   const [authenticated, setAuthenticated] = useState(() =>
     authService.isAuthenticated(),
-  );
-  const [authError, setAuthError] = useState(false);
-  const pendingAuth = useRef<(() => void) | null>(null);
+  )
+  const [authError, setAuthError] = useState(false)
+  const pendingAuth = useRef<(() => void) | null>(null)
   const requestAuthentication = useCallback((onCancel: () => void) => {
-    pendingAuth.current = onCancel;
-    setAuthOpen(true);
+    pendingAuth.current = onCancel
+    setAuthOpen(true)
     return () => {
       if (pendingAuth.current === onCancel) {
-        pendingAuth.current = null;
-        setAuthOpen(false);
+        pendingAuth.current = null
+        setAuthOpen(false)
       }
-    };
-  }, []);
+    }
+  }, [])
   const closeAuth = () => {
-    const cancel = pendingAuth.current;
-    pendingAuth.current = null;
-    setAuthOpen(false);
-    cancel?.();
-  };
+    const cancel = pendingAuth.current
+    pendingAuth.current = null
+    setAuthOpen(false)
+    cancel?.()
+  }
   const completeAuth = () => {
-    pendingAuth.current = null;
-    setAuthenticated(true);
-    setAuthOpen(false);
-  };
+    pendingAuth.current = null
+    setAuthenticated(true)
+    setAuthOpen(false)
+  }
   const handleAuth = () => {
-    setAuthError(false);
+    setAuthError(false)
     if (authenticated) {
       void authService
         .signOut()
         .then(() => setAuthenticated(false))
-        .catch(() => setAuthError(true));
+        .catch(() => setAuthError(true))
     } else {
-      setIsDrawerOpen(false);
-      setAuthOpen(true);
+      setIsDrawerOpen(false)
+      setAuthOpen(true)
     }
-  };
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false);
-  const menuTriggerRef = useRef<HTMLButtonElement>(null);
-  const howItWorksRef = useRef<HTMLButtonElement>(null);
-  const drawerCloseRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
-  const dialogScrollRef = useRef({ x: 0, y: 0 });
-  const pendingBoardFocusRef = useRef(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  }
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false)
+  const menuTriggerRef = useRef<HTMLButtonElement>(null)
+  const howItWorksRef = useRef<HTMLButtonElement>(null)
+  const drawerCloseRef = useRef<HTMLButtonElement>(null)
+  const drawerRef = useRef<HTMLElement>(null)
+  const dialogScrollRef = useRef({ x: 0, y: 0 })
+  const pendingBoardFocusRef = useRef(false)
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const closeHowItWorks = () => {
-    setIsHowItWorksOpen(false);
+    setIsHowItWorksOpen(false)
     window.requestAnimationFrame(() => {
-      window.scrollTo(dialogScrollRef.current.x, dialogScrollRef.current.y);
-      howItWorksRef.current?.focus();
-    });
-  };
+      window.scrollTo(dialogScrollRef.current.x, dialogScrollRef.current.y)
+      howItWorksRef.current?.focus()
+    })
+  }
 
   const openHowItWorks = () => {
     dialogScrollRef.current = {
       x: window.scrollX,
       y: window.scrollY,
-    };
-    setIsHowItWorksOpen(true);
-  };
+    }
+    setIsHowItWorksOpen(true)
+  }
 
   const chooseFromHowItWorks = () => {
-    setIsHowItWorksOpen(false);
+    setIsHowItWorksOpen(false)
 
-    if (location.pathname === "/") {
+    if (location.pathname === '/') {
       window.requestAnimationFrame(() => {
-        const target = document.getElementById("board-discovery");
+        const target = document.getElementById('board-discovery')
         if (target) {
-          const rect = target.getBoundingClientRect();
+          const rect = target.getBoundingClientRect()
           if (rect.top < 0 || rect.bottom > window.innerHeight) {
             target.scrollIntoView({
               behavior:
-                typeof window.matchMedia === "function" &&
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "auto"
-                  : "smooth",
-              block: "start",
-            });
+                typeof window.matchMedia === 'function' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'auto'
+                  : 'smooth',
+              block: 'start',
+            })
           }
-          target.focus({ preventScroll: true });
+          target.focus({ preventScroll: true })
         }
-      });
-      return;
+      })
+      return
     }
 
-    pendingBoardFocusRef.current = true;
-    navigate("/");
-  };
+    pendingBoardFocusRef.current = true
+    navigate('/')
+  }
   const closeDrawer = () => {
-    setIsDrawerOpen(false);
-  };
+    setIsDrawerOpen(false)
+  }
 
   useEffect(() => {
     if (!isDrawerOpen) {
-      return;
+      return
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    drawerCloseRef.current?.focus();
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    drawerCloseRef.current?.focus()
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsDrawerOpen(false);
-        return;
+      if (event.key === 'Escape') {
+        setIsDrawerOpen(false)
+        return
       }
 
-      if (event.key === "Tab" && drawerRef.current) {
+      if (event.key === 'Tab' && drawerRef.current) {
         const focusableElements = Array.from(
           drawerRef.current.querySelectorAll<HTMLElement>(
             'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
           ),
-        );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements.at(-1);
+        )
+        const firstElement = focusableElements[0]
+        const lastElement = focusableElements.at(-1)
 
         if (!firstElement || !lastElement) {
-          return;
+          return
         }
 
         if (event.shiftKey && document.activeElement === firstElement) {
-          event.preventDefault();
-          lastElement.focus();
+          event.preventDefault()
+          lastElement.focus()
         } else if (!event.shiftKey && document.activeElement === lastElement) {
-          event.preventDefault();
-          firstElement.focus();
+          event.preventDefault()
+          firstElement.focus()
         }
       }
-    };
+    }
 
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isDrawerOpen]);
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isDrawerOpen])
 
   useEffect(() => {
     if (!isDrawerOpen) {
-      menuTriggerRef.current?.focus();
+      menuTriggerRef.current?.focus()
     }
-  }, [isDrawerOpen]);
+  }, [isDrawerOpen])
 
   useEffect(() => {
     if (!isHowItWorksOpen) {
-      return;
+      return
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
 
     return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isHowItWorksOpen]);
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isHowItWorksOpen])
 
   useEffect(() => {
-    if (pendingBoardFocusRef.current && location.pathname === "/") {
-      pendingBoardFocusRef.current = false;
+    if (pendingBoardFocusRef.current && location.pathname === '/') {
+      pendingBoardFocusRef.current = false
       window.requestAnimationFrame(() => {
-        const target = document.getElementById("board-discovery");
+        const target = document.getElementById('board-discovery')
         target?.scrollIntoView({
           behavior:
-            typeof window.matchMedia === "function" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "auto"
-              : "smooth",
-          block: "start",
-        });
-        target?.focus({ preventScroll: true });
-      });
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'auto'
+              : 'smooth',
+          block: 'start',
+        })
+        target?.focus({ preventScroll: true })
+      })
     }
-  }, [location.pathname]);
+  }, [location.pathname])
 
   return (
     <div className={styles.shell}>
@@ -451,5 +445,5 @@ export function AppShell({
         onChoose={chooseFromHowItWorks}
       />
     </div>
-  );
+  )
 }

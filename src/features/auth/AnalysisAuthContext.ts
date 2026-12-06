@@ -6,4 +6,6 @@ export interface AnalysisAuthAccess {
   readonly requestAuthentication: (onCancel: () => void) => () => void
 }
 
-export const AnalysisAuthContext = createContext<AnalysisAuthAccess | null>(null)
+export const AnalysisAuthContext = createContext<AnalysisAuthAccess | null>(
+  null,
+)

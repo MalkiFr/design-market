@@ -99,7 +99,7 @@
 }
 
 .navigationItemActive::before {
-  content: "";
+  content: '';
   position: absolute;
   inset-block: var(--space-2);
   inset-inline-start: 0;
@@ -330,7 +330,7 @@ button.navigationItem {
   }
 }
 
-.navigationItem[aria-disabled="true"] {
+.navigationItem[aria-disabled='true'] {
   opacity: 0.55;
   cursor: default;
 }

@@ -50,13 +50,30 @@
   filter: drop-shadow(0 4px 4px rgb(48 53 46 / 9%));
 }
 
-.product[data-position='0'] { grid-area: 1 / 1 / 6 / 8; }
-.product[data-position='1'] { grid-area: 1 / 9 / 7 / 13; }
-.product[data-position='2'] { grid-area: 7 / 1 / 11 / 6; }
-.product[data-position='3'] { grid-area: 7 / 7 / 13 / 13; }
-.product[data-position='4'] { grid-area: 11 / 1 / 13 / 6; }
-.product[data-position='extra'] { grid-column: span 4; min-block-size: 96px; }
-.composition:has([data-position='extra']) { aspect-ratio: auto; grid-auto-rows: 96px; grid-template-rows: repeat(12, minmax(12px, 2vw)); }
+.product[data-position='0'] {
+  grid-area: 1 / 1 / 6 / 8;
+}
+.product[data-position='1'] {
+  grid-area: 1 / 9 / 7 / 13;
+}
+.product[data-position='2'] {
+  grid-area: 7 / 1 / 11 / 6;
+}
+.product[data-position='3'] {
+  grid-area: 7 / 7 / 13 / 13;
+}
+.product[data-position='4'] {
+  grid-area: 11 / 1 / 13 / 6;
+}
+.product[data-position='extra'] {
+  grid-column: span 4;
+  min-block-size: 96px;
+}
+.composition:has([data-position='extra']) {
+  aspect-ratio: auto;
+  grid-auto-rows: 96px;
+  grid-template-rows: repeat(12, minmax(12px, 2vw));
+}
 
 .caption {
   margin-block-start: 12px;
@@ -67,8 +84,19 @@
 }
 
 @media (max-width: 640px) {
-  .figure { margin-block-end: 32px; }
-  .canvas { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .inspiration { aspect-ratio: 4 / 3; }
-  .composition { inline-size: 100%; max-inline-size: 420px; margin-inline: auto; }
+  .figure {
+    margin-block-end: 32px;
+  }
+  .canvas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .inspiration {
+    aspect-ratio: 4 / 3;
+  }
+  .composition {
+    inline-size: 100%;
+    max-inline-size: 420px;
+    margin-inline: auto;
+  }
 }

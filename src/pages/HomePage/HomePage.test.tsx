@@ -80,7 +80,9 @@ describe('HomePage', () => {
         name: 'מרחב השראה מותאם אישית',
       }),
     ).toBeDisabled()
-    expect(await screen.findByRole('link', { name: 'סלון' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('link', { name: 'סלון' }),
+    ).toBeInTheDocument()
   })
 
   it('renders boards in service order without an All board', async () => {
