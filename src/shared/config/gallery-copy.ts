@@ -1,0 +1,16 @@
+export const GALLERY_COPY = {
+  returnToRooms: 'לכל החדרים',
+  heading: 'איזה עיצוב אהבתם?',
+  supportingText: 'בחרו תמונה ואנחנו נמצא את הפריטים והצבעים המתאימים.',
+  pinAction: 'אני רוצה עיצוב כזה',
+  selectedAction: 'נבחר',
+  sourceAction: 'לתמונה המקורית ב־Pinterest',
+  pinterestAttribution: 'השראות מתוך Pinterest',
+  demoNotice: 'תוכן הדגמה מקומי',
+  pinLoading: 'טוען תמונות...',
+  pinError: 'התמונות לא נטענו. אפשר לנסות שוב.',
+  pinEmpty: 'אין כרגע תמונות בלוח הזה.',
+  retry: 'לנסות שוב',
+  invalidBoard: 'הלוח שנבחר אינו זמין.',
+  noBoards: 'אין כרגע לוחות השראה זמינים.',
+} as const

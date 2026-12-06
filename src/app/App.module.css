@@ -1,0 +1,6 @@
+.temporaryHeading {
+  margin: 0;
+  font-size: var(--font-page-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}

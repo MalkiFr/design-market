@@ -1,0 +1,47 @@
+@import './tokens.css';
+@import './reset.css';
+
+:root {
+  font-family: var(--font-family-hebrew);
+  color: var(--color-text);
+  background: var(--color-background);
+  direction: rtl;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-inline-size: 320px;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  block-size: 100dvh;
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+}
+
+html,
+#root {
+  block-size: 100%;
+  overflow: hidden;
+}
+
+button,
+a {
+  font-size: var(--font-button);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,55 @@
+.navigation {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.navigation::-webkit-scrollbar {
+  display: none;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.tabs {
+  direction: rtl;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-inline: 1px;
+}
+
+.tab {
+  position: relative;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: var(--font-secondary);
+  font-weight: 400;
+}
+
+.tab.active {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: var(--color-primary);
+}
+
+.tab:hover {
+  color: var(--color-text);
+}

@@ -1,0 +1,41 @@
+.image,
+.placeholder {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.placeholderIcon {
+  inline-size: 24px;
+  block-size: 24px;
+  opacity: 0.72;
+}
+
+.coverFallbackMain {
+  border: 0;
+  background: #ccd2c6;
+}
+
+.coverFallbackTop {
+  border: 0;
+  background: #ddd9cf;
+}
+
+.coverFallbackBottom {
+  border: 0;
+  background: #bfc9b9;
+}

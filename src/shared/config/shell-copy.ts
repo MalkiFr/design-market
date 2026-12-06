@@ -1,0 +1,16 @@
+export const SHELL_COPY = {
+  brandLabel: "design market.",
+  newDesign: "עיצוב חדש",
+  workspaceSection: "המרחב שלי",
+  workspace: "עיצוב הבית",
+  conversationsSection: "השיחות שלי",
+  personalSpace: "יצירת מרחב אישי",
+  inspirationBoards: "מרחבי השראה",
+  signIn: "התחברות",
+  howItWorks: "איך זה עובד?",
+  openNavigation: "פתיחת ניווט",
+  closeNavigation: "סגירת ניווט",
+  mobileNavigationLabel: "ניווט נייד",
+  primaryNavigationLabel: "ניווט ראשי",
+  unavailableSignInLabel: "התחברות - הפעולה אינה זמינה בשלב זה",
+} as const;

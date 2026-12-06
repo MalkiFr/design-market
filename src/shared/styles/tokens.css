@@ -1,0 +1,45 @@
+:root {
+  --color-background: #ffffff;
+  --color-surface: #f7f6f2;
+  --color-border: #e7e9e3;
+  --color-auth-border: #c5ccc0;
+  --color-active-navigation: #e7e9e3;
+  --color-primary: #657458;
+  --color-primary-hover: #56644c;
+  --color-text: #30352e;
+  --color-text-muted: #646b60;
+  --color-on-primary: #ffffff;
+  --color-focus: #657458;
+  --color-error: #a23b3b;
+
+  --font-family-hebrew: Heebo, 'Segoe UI', Arial, sans-serif;
+
+  --font-hero: 48px;
+  --font-page-heading: 32px;
+  --font-section-heading: 24px;
+  --font-body: 16px;
+  --font-secondary: 14px;
+  --font-button: 16px;
+
+  --line-height-body: 1.6;
+
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-image: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --sidebar-width: 248px;
+  --content-max-width: 1200px;
+  --content-padding-desktop: 32px;
+  --content-padding-tablet: 24px;
+  --content-padding-mobile: 16px;
+  --touch-target-min: 44px;
+}

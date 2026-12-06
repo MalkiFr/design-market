@@ -1,0 +1,20 @@
+.card {
+  display: block;
+  min-inline-size: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.card:hover .name {
+  color: var(--color-primary);
+}
+
+.name {
+  display: block;
+  margin-block-start: 10px;
+  text-align: start;
+  font-size: var(--font-body);
+  font-weight: 500;
+  line-height: 1.4;
+}
