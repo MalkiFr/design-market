@@ -65,7 +65,6 @@ export function DesignWorkspacePage({
   const pinRequestSequence = useRef(0)
   const conversationRef = useRef<HTMLElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
-  const conversationFrameRef = useRef<number | undefined>(undefined)
   const [conversationMessage, setConversationMessage] =
     useState<ConversationMessage>()
 
@@ -247,45 +246,33 @@ export function DesignWorkspacePage({
       return
     }
 
-    if (conversationFrameRef.current !== undefined) {
-      window.cancelAnimationFrame(conversationFrameRef.current)
-    }
+    let secondFrame: number | undefined
 
-    conversationFrameRef.current = window.requestAnimationFrame(() => {
-      const target = conversationRef.current
-      if (!target) {
-        return
-      }
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        const target = conversationRef.current
 
-      const reducedMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const container = target.closest<HTMLElement>('main')
-      if (!container || typeof container.scrollTo !== 'function') {
-        return
-      }
+        if (!target || !target.isConnected) {
+          return
+        }
 
-      const offset =
-        Number.parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0
-      const top =
-        container.scrollTop +
-        target.getBoundingClientRect().top -
-        container.getBoundingClientRect().top -
-        container.clientTop -
-        offset
+        const reducedMotion = window.matchMedia?.(
+          '(prefers-reduced-motion: reduce)',
+        ).matches
 
-      container.scrollTo({
-        top: Math.max(
-          0,
-          Math.min(top, container.scrollHeight - container.clientHeight),
-        ),
-        behavior: reducedMotion ? 'instant' : 'smooth',
+        target.scrollIntoView({
+          behavior: reducedMotion ? 'instant' : 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        })
       })
     })
 
     return () => {
-      if (conversationFrameRef.current !== undefined) {
-        window.cancelAnimationFrame(conversationFrameRef.current)
+      window.cancelAnimationFrame(firstFrame)
+
+      if (secondFrame !== undefined) {
+        window.cancelAnimationFrame(secondFrame)
       }
     }
   }, [active, conversationMessage, selectedPin])
