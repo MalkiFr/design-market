@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
-  BrowserRouter,
+  HashRouter,
+  Navigate,
   Route,
   Routes,
   useLocation,
@@ -13,7 +14,6 @@ import {
   createMockApplicationServices,
   type MockApplicationServices,
 } from './services'
-import styles from './App.module.css'
 
 interface Session {
   readonly id: string
@@ -64,17 +64,7 @@ function ApplicationRoutes({
             path="/"
             element={<HomePage boardService={services.boards} />}
           />
-          <Route
-            path="*"
-            element={
-              <section aria-label="דף לא נמצא">
-                <h1 className={styles.temporaryHeading}>השיחה אינה זמינה</h1>
-                <button type="button" onClick={() => navigate('/')}>
-                  למרחבי השראה
-                </button>
-              </section>
-            }
-          />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
       {workspaces.map((workspace) => (
@@ -128,8 +118,8 @@ export function App() {
   }, [])
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ApplicationRoutes services={services} />
-    </BrowserRouter>
+    </HashRouter>
   )
 }

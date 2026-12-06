@@ -1,37 +1,37 @@
 import type { Product } from '../../features/design-result'
 
 const chairImage = {
-  src: '/images/placeholders/product-chair.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-chair.svg',
   alt: 'Chair placeholder',
   width: 400,
   height: 400,
 } as const
 const sofaImage = {
-  src: '/images/placeholders/product-sofa.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-sofa.svg',
   alt: 'Sofa placeholder',
   width: 520,
   height: 360,
 } as const
 const tableImage = {
-  src: '/images/placeholders/product-table.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-table.svg',
   alt: 'Table placeholder',
   width: 480,
   height: 320,
 } as const
 const lampImage = {
-  src: '/images/placeholders/product-lamp.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-lamp.svg',
   alt: 'Lamp placeholder',
   width: 280,
   height: 420,
 } as const
 const rugImage = {
-  src: '/images/placeholders/product-rug.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-rug.svg',
   alt: 'Rug placeholder',
   width: 600,
   height: 360,
 } as const
 const bedImage = {
-  src: '/images/placeholders/product-bed.svg',
+  src: import.meta.env.BASE_URL + 'images/placeholders/product-bed.svg',
   alt: 'Bed placeholder',
   width: 620,
   height: 360,

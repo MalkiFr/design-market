@@ -79,7 +79,7 @@ export const PIN_FIXTURES: readonly Pin[] = roomIds.flatMap((roomId) => {
       id: `${roomId}-pin-${index + 1}`,
       boardId: roomId,
       image: {
-        src: `/images/pins/${asset.directory}/${filename}`,
+        src: `${import.meta.env.BASE_URL}images/pins/${asset.directory}/${filename}`,
         alt: `${asset.alt} ${index + 1}`,
         width,
         height,
